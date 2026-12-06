@@ -358,7 +358,7 @@ fun SetsPlannerScreen(
                                         ),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .menuAnchor()
+                                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                                     )
                                     ExposedDropdownMenu(
                                         expanded = menuOpen,
