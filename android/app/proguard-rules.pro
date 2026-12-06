@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# R8 full mode is on for release builds. The app uses no reflection or
+# serialization library; Compose and Play Billing ship their own consumer rules.
+# Keep line numbers so Play Console crash reports can be de-obfuscated with the
+# uploaded mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
