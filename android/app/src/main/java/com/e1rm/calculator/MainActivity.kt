@@ -72,6 +72,8 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                  // Keep content clear of side navigation bars and camera cutouts in landscape.
+                  Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
                     var currentScreen by remember { mutableStateOf("main") }
                     // Hoisted so values survive navigation to settings / sets planner and back
                     var calcWeight by remember { mutableStateOf("") }
@@ -127,6 +129,7 @@ class MainActivity : ComponentActivity() {
                             onNavigateToSettings = { currentScreen = "settings" }
                         )
                     }
+                  }
                 }
             }
         }
@@ -185,6 +188,7 @@ fun OneRepMaxScreen(
             modifier = Modifier
                 .weight(1f)
                 .statusBarsPadding()
+                .imePadding()
                 .padding(24.dp)
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
