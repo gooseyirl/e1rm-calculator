@@ -418,7 +418,7 @@ fun OneRepMaxScreen(
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    Divider()
+                    HorizontalDivider()
                 }
             }
 

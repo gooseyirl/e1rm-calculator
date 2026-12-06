@@ -10,14 +10,15 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import android.content.ClipData
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.KeyboardType
@@ -69,7 +70,7 @@ fun SetsPlannerScreen(
     var localRounding by remember { mutableStateOf(rounding) }
 
     val rpeValues = OneRepMaxCalculator.getSupportedRpeValues()
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val focusManager = LocalFocusManager.current
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
@@ -117,8 +118,8 @@ fun SetsPlannerScreen(
                     val delta = config.percentDelta.toDoubleOrNull() ?: run {
                         generateError = "Set ${index + 1}: enter a valid percentage"; return
                     }
-                    if (config.percentIsIncrease) lastWeight!! * (1 + delta / 100.0)
-                    else lastWeight!! * (1 - delta / 100.0)
+                    if (config.percentIsIncrease) lastWeight * (1 + delta / 100.0)
+                    else lastWeight * (1 - delta / 100.0)
                 }
                 else -> { // "Weight"
                     config.specificWeight.toDoubleOrNull() ?: run {
@@ -144,7 +145,7 @@ fun SetsPlannerScreen(
                 title = {},
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
             )
@@ -544,7 +545,7 @@ fun SetsPlannerScreen(
                                 )
                             }
                             if (index < grouped.size - 1) {
-                                Divider(
+                                HorizontalDivider(
                                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f)
                                 )
                             }
@@ -556,7 +557,10 @@ fun SetsPlannerScreen(
 
                 Button(
                     onClick = {
-                        clipboardManager.setText(AnnotatedString(buildCopyText(sets, units, localRounding)))
+                        val text = buildCopyText(sets, units, localRounding)
+                        coroutineScope.launch {
+                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Planned sets", text)))
+                        }
                         copied = true
                     },
                     modifier = Modifier
