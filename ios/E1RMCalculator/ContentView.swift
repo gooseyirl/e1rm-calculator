@@ -23,7 +23,7 @@ struct ContentView: View {
                     VStack(spacing: 24) {
                         // MARK: - Header Section
                         VStack(spacing: 8) {
-                            Text("E1RM Calculator")
+                            Text("Max Out")
                                 .font(.system(size: 32, weight: .bold))
                                 .foregroundColor(.blue)
 

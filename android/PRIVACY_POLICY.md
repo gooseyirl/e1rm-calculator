@@ -1,10 +1,10 @@
-# Privacy Policy for E1RM Calculator
+# Privacy Policy for Max Out
 
 **Last updated: March 27, 2026**
 
 ## Introduction
 
-This privacy policy applies to the E1RM Calculator app (hereby referred to as "Application") for mobile devices that was created by the app developer (hereby referred to as "Service Provider") as a free service.
+This privacy policy applies to the Max Out app (hereby referred to as "Application") for mobile devices that was created by the app developer (hereby referred to as "Service Provider") as a free service.
 
 ## Information Collection and Use
 
@@ -63,7 +63,7 @@ If you have any questions or suggestions about this Privacy Policy, please conta
 
 ## Summary
 
-**E1RM Calculator is a privacy-focused application that:**
+**Max Out is a privacy-focused application that:**
 - Does NOT collect any personal data
 - Does NOT track your usage
 - Does NOT share any information with third parties
