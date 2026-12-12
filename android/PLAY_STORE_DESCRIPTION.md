@@ -1,5 +1,16 @@
 # Google Play Store Listing
 
+## App Title
+(Max 30 characters)
+
+```
+Max Out: 1RM & RPE Calculator
+```
+
+**Character count: 29**
+
+---
+
 ## Short Description
 (Max 80 characters)
 
@@ -15,7 +26,7 @@ Calculate your one-rep max and plan your sets using RPE-based formulas
 (Max 4000 characters)
 
 ```
-E1RM Calculator - Your Personal One-Rep Max Calculator & Sets Planner
+Max Out - Your Personal One-Rep Max Calculator & Sets Planner
 
 Calculate your estimated one-rep max (1RM) with precision using the RPE (Rate of Perceived Exertion) method, and plan your entire training session with the built-in Sets Planner. Perfect for powerlifters, bodybuilders, and strength athletes who want accurate training data.
 
@@ -87,7 +98,7 @@ RPE 6: Could do 4 more reps
 
 📱 SIMPLE & EFFECTIVE
 
-No complicated setup or unnecessary features. Open the app, enter your numbers, and get your results. Use the Sets Planner to build your entire session in seconds. Whether you're planning your next training block or just curious about your strength levels, E1RM Calculator gives you the data you need.
+No complicated setup or unnecessary features. Open the app, enter your numbers, and get your results. Use the Sets Planner to build your entire session in seconds. Whether you're planning your next training block or just curious about your strength levels, Max Out gives you the data you need.
 
 Download now and take the guesswork out of your training!
 
@@ -122,10 +133,8 @@ Note: This calculator provides estimates based on the RPE method popularised by 
 
 ## Additional Assets Needed
 
-### App Title Options:
-1. E1RM Calculator - One Rep Max (28 chars)
-2. E1RM - 1RM & Sets Planner (24 chars)
-3. E1RM One Rep Max Calculator (26 chars)
+### App Title:
+Max Out: 1RM & RPE Calculator (29 chars). See "App Title" at the top.
 
 ### Promo Text (Optional, 170 chars max):
 ```

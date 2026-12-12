@@ -194,7 +194,7 @@ fun OneRepMaxScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "E1RM Calculator",
+                text = "Max Out",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary

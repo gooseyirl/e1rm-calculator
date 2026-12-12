@@ -1,4 +1,4 @@
-# E1RM Calculator
+# Max Out (formerly E1RM Calculator)
 
 RPE-based one rep max calculator, available on Android and iOS.
 

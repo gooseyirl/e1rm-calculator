@@ -1,17 +1,17 @@
 ================================================================================
-E1RM CALCULATOR - APP STORE METADATA
+MAX OUT - APP STORE METADATA
 ================================================================================
 
 APP NAME (30 characters max):
-E1RM Calculator - RPE Based
+Max Out: 1RM & RPE Calculator
 
 SUBTITLE (30 characters max):
-One Rep Max Estimator
+One Rep Max & RPE Calculator
 
 --------------------------------------------------------------------------------
 DESCRIPTION (4000 characters max):
 --------------------------------------------------------------------------------
-E1RM Calculator is your essential tool for estimating your One Rep Max using the scientifically-backed RPE (Rate of Perceived Exertion) method.
+Max Out is your essential tool for estimating your One Rep Max using the scientifically-backed RPE (Rate of Perceived Exertion) method.
 
 Whether you're a powerlifter, bodybuilder, or fitness enthusiast, knowing your estimated 1RM helps you program your training more effectively and track your strength progress over time.
 
@@ -48,7 +48,7 @@ PERFECT FOR:
 - Coaches programming for clients
 - Anyone wanting to train smarter
 
-Download E1RM Calculator today and take the guesswork out of your strength training!
+Download Max Out today and take the guesswork out of your strength training!
 
 --------------------------------------------------------------------------------
 KEYWORDS (100 characters max, comma-separated):
@@ -63,7 +63,7 @@ Calculate your One Rep Max instantly using RPE methodology. Perfect for planning
 --------------------------------------------------------------------------------
 WHAT'S NEW (Release Notes for version 1.0):
 --------------------------------------------------------------------------------
-Initial release of E1RM Calculator featuring:
+Initial release of Max Out featuring:
 • RPE-based one rep max estimation
 • Training percentages table
 • Custom percentage calculator
