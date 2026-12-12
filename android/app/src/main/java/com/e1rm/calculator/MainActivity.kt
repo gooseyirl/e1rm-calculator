@@ -14,7 +14,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -27,7 +26,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -446,19 +444,6 @@ fun OneRepMaxScreen(
             Spacer(modifier = Modifier.height(72.dp))
         }
 
-        // Scrim — closes FAB when tapping outside
-        if (fabExpanded) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.28f))
-                    .clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() }
-                    ) { fabExpanded = false }
-            )
-        }
-
         // Supporter star + quote footer
         if (isDonated) {
             Row(
@@ -484,6 +469,20 @@ fun OneRepMaxScreen(
         }
 
         } // end outer Column
+
+        // Invisible tap-catcher: closes the FAB menu when tapping outside it.
+        // Lives in the outer Box (not the Column) so it overlays the content
+        // instead of taking up layout space and pushing the content away.
+        if (fabExpanded) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { MutableInteractionSource() }
+                    ) { fabExpanded = false }
+            )
+        }
 
         // Speed dial FAB
         Column(
