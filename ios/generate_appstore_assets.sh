@@ -138,7 +138,7 @@ cat > "$OUTPUT_DIR/privacy_policy.html" << 'EOF'
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E1RM Calculator - Privacy Policy</title>
+    <title>Max Out - Privacy Policy</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -151,14 +151,17 @@ cat > "$OUTPUT_DIR/privacy_policy.html" << 'EOF'
         h1 { color: #007AFF; }
         h2 { color: #555; margin-top: 30px; }
         .last-updated { color: #888; font-style: italic; }
+        ul { margin: 8px 0; }
+        li { margin: 4px 0; }
     </style>
 </head>
 <body>
-    <h1>Privacy Policy for E1RM Calculator</h1>
-    <p class="last-updated">Last updated: [DATE]</p>
+    <h1>Privacy Policy for Max Out</h1>
+    <p class="last-updated">Last updated: December 13, 2026</p>
 
     <h2>Overview</h2>
-    <p>E1RM Calculator ("the App") is designed with your privacy as a priority. This privacy policy explains how we handle information when you use our app.</p>
+    <p>This privacy policy applies to <strong>Max Out</strong> (formerly <strong>E1RM Calculator</strong>, Android package <code>com.e1rm.calculator</code>) ("the App"), developed and published by <strong>GooseCo</strong> ("we", "us", "the developer").</p>
+    <p>The App is available on Android (Google Play) and iOS and is designed with your privacy as a priority. This privacy policy explains how GooseCo handles information when you use either version of the App.</p>
 
     <h2>Information We Collect</h2>
     <p><strong>We do not collect any personal information.</strong></p>
@@ -166,42 +169,73 @@ cat > "$OUTPUT_DIR/privacy_policy.html" << 'EOF'
     <ul>
         <li>Collect or store your workout data</li>
         <li>Require account creation or login</li>
-        <li>Track your usage or behavior</li>
+        <li>Track your usage or behaviour</li>
         <li>Use analytics or tracking services</li>
         <li>Share any data with third parties</li>
+        <li>Transmit any information off your device</li>
     </ul>
 
-    <h2>Data Storage</h2>
-    <p>All data you enter into the App (weights, reps, RPE values) exists only temporarily in your device's memory while the app is running. This data is not saved, stored, or transmitted anywhere. When you close the app, this information is cleared.</p>
+    <h2>Data Stored Locally on Your Device</h2>
+    <p>The App saves your preferences (units of measurement, weight rounding and theme settings), a record of which motivational quotes have already been shown, and your purchase status (whether you have supported the developer) to your device's local storage. This data:</p>
+    <ul>
+        <li>Never leaves your device</li>
+        <li>Is not transmitted to any server</li>
+        <li>Is not accessible to the developer or any third party</li>
+        <li>Can be cleared at any time by uninstalling the App</li>
+    </ul>
+    <p>All values you enter (weights, reps, RPE) exist only temporarily in memory while the App is running. When you close the App, entered values are cleared.</p>
+
+    <h2>In-App Purchases</h2>
+    <p>The App offers an optional one-time in-app purchase ("Support Developer") to support development. Purchases are processed entirely by the platform store:</p>
+    <ul>
+        <li><strong>Android</strong>: processed by Google Play in accordance with Google's Privacy Policy.</li>
+        <li><strong>iOS</strong>: processed by the Apple App Store in accordance with Apple's Privacy Policy.</li>
+    </ul>
+    <p>The developer does not collect, store, or process any payment or billing information. The App only receives confirmation of whether the purchase was completed.</p>
 
     <h2>Third-Party Services</h2>
-    <p>The App does not integrate with any third-party services, analytics platforms, or advertising networks.</p>
+    <p>The App does not integrate with any third-party analytics platforms, advertising networks, or data services. The only third-party interaction is the platform's own billing service for the optional in-app purchase described above.</p>
 
     <h2>Children's Privacy</h2>
-    <p>The App does not collect information from anyone, including children under the age of 13.</p>
+    <p>The App does not collect any information from anyone, including children under the age of 13. Since no data is collected or transmitted, the App is safe for users of all ages.</p>
+
+    <h2>Security</h2>
+    <p>Since the App does not collect, store, or transmit any user data externally, there are no security concerns related to data breaches or unauthorised access to personal information.</p>
 
     <h2>Changes to This Policy</h2>
-    <p>We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+    <p>We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date. We recommend reviewing this page periodically.</p>
 
     <h2>Contact Us</h2>
-    <p>If you have questions about this privacy policy, please contact us at:</p>
-    <p>[YOUR EMAIL ADDRESS]</p>
+    <p>Max Out (formerly E1RM Calculator) is developed and published by GooseCo. If you have any questions about this privacy policy, please contact GooseCo via GitHub: <a href="https://github.com/gooseyirl">github.com/gooseyirl</a>.</p>
 
     <h2>Your Consent</h2>
     <p>By using the App, you consent to this privacy policy.</p>
+
+    <h2>Summary</h2>
+    <p><strong>Max Out (formerly E1RM Calculator), by GooseCo, is a privacy-focused application that:</strong></p>
+    <ul>
+        <li>Does NOT collect any personal data</li>
+        <li>Does NOT track your usage</li>
+        <li>Does NOT share any information with third parties</li>
+        <li>Does NOT process payment data (handled entirely by Google Play or the Apple App Store)</li>
+        <li>Stores only your app preferences, quote history and purchase status locally on your device</li>
+        <li>Performs all calculations locally on your device</li>
+    </ul>
 </body>
 </html>
 EOF
 
 # Also create a plain text version
 cat > "$OUTPUT_DIR/privacy_policy.txt" << 'EOF'
-PRIVACY POLICY FOR E1RM CALCULATOR
-==================================
-Last updated: [DATE]
+PRIVACY POLICY FOR MAX OUT
+==========================
+Last updated: December 13, 2026
 
 OVERVIEW
 --------
-E1RM Calculator ("the App") is designed with your privacy as a priority. This privacy policy explains how we handle information when you use our app.
+This privacy policy applies to Max Out (formerly E1RM Calculator, package com.e1rm.calculator) ("the App"), developed and published by GooseCo ("we", "us", "the developer").
+
+The App is available on Android (Google Play) and iOS and is designed with your privacy as a priority. This privacy policy explains how GooseCo handles information when you use either version of the App.
 
 INFORMATION WE COLLECT
 ----------------------
@@ -210,30 +244,48 @@ We do not collect any personal information.
 The App performs all calculations locally on your device. We do not:
 - Collect or store your workout data
 - Require account creation or login
-- Track your usage or behavior
+- Track your usage or behaviour
 - Use analytics or tracking services
 - Share any data with third parties
+- Transmit any information off your device
 
-DATA STORAGE
-------------
-All data you enter into the App (weights, reps, RPE values) exists only temporarily in your device's memory while the app is running. This data is not saved, stored, or transmitted anywhere. When you close the app, this information is cleared.
+DATA STORED LOCALLY ON YOUR DEVICE
+----------------------------------
+The App saves your preferences (units of measurement, weight rounding and theme settings), a record of which motivational quotes have already been shown, and your purchase status (whether you have supported the developer) to your device's local storage. This data:
+- Never leaves your device
+- Is not transmitted to any server
+- Is not accessible to the developer or any third party
+- Can be cleared at any time by uninstalling the App
+
+All values you enter (weights, reps, RPE) exist only temporarily in memory while the App is running. When you close the App, entered values are cleared.
+
+IN-APP PURCHASES
+----------------
+The App offers an optional one-time in-app purchase ("Support Developer") to support development. Purchases are processed entirely by the platform store:
+- Android: processed by Google Play in accordance with Google's Privacy Policy.
+- iOS: processed by the Apple App Store in accordance with Apple's Privacy Policy.
+
+The developer does not collect, store, or process any payment or billing information. The App only receives confirmation of whether the purchase was completed.
 
 THIRD-PARTY SERVICES
 --------------------
-The App does not integrate with any third-party services, analytics platforms, or advertising networks.
+The App does not integrate with any third-party analytics platforms, advertising networks, or data services. The only third-party interaction is the platform's own billing service for the optional in-app purchase described above.
 
 CHILDREN'S PRIVACY
 ------------------
-The App does not collect information from anyone, including children under the age of 13.
+The App does not collect any information from anyone, including children under the age of 13. Since no data is collected or transmitted, the App is safe for users of all ages.
+
+SECURITY
+--------
+Since the App does not collect, store, or transmit any user data externally, there are no security concerns related to data breaches or unauthorised access to personal information.
 
 CHANGES TO THIS POLICY
 ----------------------
-We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date.
+We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date. We recommend reviewing this page periodically.
 
 CONTACT US
 ----------
-If you have questions about this privacy policy, please contact us at:
-[YOUR EMAIL ADDRESS]
+Max Out (formerly E1RM Calculator) is developed and published by GooseCo. If you have any questions about this privacy policy, please contact GooseCo via GitHub: https://github.com/gooseyirl
 
 YOUR CONSENT
 ------------

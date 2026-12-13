@@ -1,10 +1,12 @@
 PRIVACY POLICY FOR MAX OUT
-==================================
-Last updated: [DATE]
+==========================
+Last updated: December 13, 2026
 
 OVERVIEW
 --------
-Max Out ("the App") is designed with your privacy as a priority. This privacy policy explains how we handle information when you use our app.
+This privacy policy applies to Max Out (formerly E1RM Calculator, package com.e1rm.calculator) ("the App"), developed and published by GooseCo ("we", "us", "the developer").
+
+The App is available on Android (Google Play) and iOS and is designed with your privacy as a priority. This privacy policy explains how GooseCo handles information when you use either version of the App.
 
 INFORMATION WE COLLECT
 ----------------------
@@ -13,30 +15,48 @@ We do not collect any personal information.
 The App performs all calculations locally on your device. We do not:
 - Collect or store your workout data
 - Require account creation or login
-- Track your usage or behavior
+- Track your usage or behaviour
 - Use analytics or tracking services
 - Share any data with third parties
+- Transmit any information off your device
 
-DATA STORAGE
-------------
-All data you enter into the App (weights, reps, RPE values) exists only temporarily in your device's memory while the app is running. This data is not saved, stored, or transmitted anywhere. When you close the app, this information is cleared.
+DATA STORED LOCALLY ON YOUR DEVICE
+----------------------------------
+The App saves your preferences (units of measurement, weight rounding and theme settings), a record of which motivational quotes have already been shown, and your purchase status (whether you have supported the developer) to your device's local storage. This data:
+- Never leaves your device
+- Is not transmitted to any server
+- Is not accessible to the developer or any third party
+- Can be cleared at any time by uninstalling the App
+
+All values you enter (weights, reps, RPE) exist only temporarily in memory while the App is running. When you close the App, entered values are cleared.
+
+IN-APP PURCHASES
+----------------
+The App offers an optional one-time in-app purchase ("Support Developer") to support development. Purchases are processed entirely by the platform store:
+- Android: processed by Google Play in accordance with Google's Privacy Policy.
+- iOS: processed by the Apple App Store in accordance with Apple's Privacy Policy.
+
+The developer does not collect, store, or process any payment or billing information. The App only receives confirmation of whether the purchase was completed.
 
 THIRD-PARTY SERVICES
 --------------------
-The App does not integrate with any third-party services, analytics platforms, or advertising networks.
+The App does not integrate with any third-party analytics platforms, advertising networks, or data services. The only third-party interaction is the platform's own billing service for the optional in-app purchase described above.
 
 CHILDREN'S PRIVACY
 ------------------
-The App does not collect information from anyone, including children under the age of 13.
+The App does not collect any information from anyone, including children under the age of 13. Since no data is collected or transmitted, the App is safe for users of all ages.
+
+SECURITY
+--------
+Since the App does not collect, store, or transmit any user data externally, there are no security concerns related to data breaches or unauthorised access to personal information.
 
 CHANGES TO THIS POLICY
 ----------------------
-We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date.
+We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date. We recommend reviewing this page periodically.
 
 CONTACT US
 ----------
-If you have questions about this privacy policy, please contact us at:
-[YOUR EMAIL ADDRESS]
+Max Out (formerly E1RM Calculator) is developed and published by GooseCo. If you have any questions about this privacy policy, please contact GooseCo via GitHub: https://github.com/gooseyirl
 
 YOUR CONSENT
 ------------
