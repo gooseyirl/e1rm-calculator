@@ -203,7 +203,7 @@ fun OneRepMaxScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "One Rep Max Estimator",
+                text = "One Rep Max Calculator",
                 fontSize = 16.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

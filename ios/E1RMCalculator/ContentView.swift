@@ -27,7 +27,7 @@ struct ContentView: View {
                                 .font(.system(size: 32, weight: .bold))
                                 .foregroundColor(.blue)
 
-                            Text("One Rep Max Estimator")
+                            Text("One Rep Max Calculator")
                                 .font(.system(size: 16))
                                 .foregroundColor(.secondary)
                         }
