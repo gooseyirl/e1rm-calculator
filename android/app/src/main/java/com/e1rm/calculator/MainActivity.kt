@@ -1,6 +1,7 @@
 package com.e1rm.calculator
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -55,12 +56,26 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val prefs = getSharedPreferences("e1rm_prefs", Context.MODE_PRIVATE)
+        // Debug builds only: `am start ... --es demo <scene>` opens on a screen
+        // with fixed example numbers, for the store screenshot workflows
+        // (scenes in .github/app.env). Release builds ignore it.
+        val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val demo = if (debuggable) intent.getStringExtra("demo") else null
+        val demoMax = if (demo != null && demo != "empty") OneRepMaxCalculator.calculateOneRepMax(140.0, 5, 8.0) else null
         val dailyQuote = getNextQuote(prefs)
         var onDonatedCallback: (() -> Unit)? = null
         val billingManager = BillingManager(this) { onDonatedCallback?.invoke() }
         billingManager.connect()
         setContent {
-            var theme by remember { mutableStateOf(prefs.getString("theme", "system") ?: "system") }
+            var theme by remember {
+                mutableStateOf(
+                    when (demo) {
+                        null -> prefs.getString("theme", "system") ?: "system"
+                        "dark" -> "dark"
+                        else -> "light"
+                    }
+                )
+            }
             val onThemeChanged: (String) -> Unit = { value ->
                 theme = value
                 prefs.edit().putString("theme", value).apply()
@@ -72,17 +87,21 @@ class MainActivity : ComponentActivity() {
                 ) {
                   // Keep content clear of side navigation bars and camera cutouts in landscape.
                   Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
-                    var currentScreen by remember { mutableStateOf("main") }
+                    var currentScreen by remember {
+                        mutableStateOf(when (demo) { "planner" -> "sets_planner"; "settings" -> "settings"; else -> "main" })
+                    }
                     // Hoisted so values survive navigation to settings / sets planner and back
-                    var calcWeight by remember { mutableStateOf("") }
-                    var calcReps by remember { mutableStateOf("1") }
-                    var calcRpe by remember { mutableStateOf(10.0) }
-                    var calcMax by remember { mutableStateOf<Double?>(null) }
-                    var calcCustomPct by remember { mutableStateOf("") }
+                    var calcWeight by remember { mutableStateOf(if (demoMax != null) "140" else "") }
+                    var calcReps by remember { mutableStateOf(if (demoMax != null) "5" else "1") }
+                    var calcRpe by remember { mutableStateOf(if (demoMax != null) 8.0 else 10.0) }
+                    var calcMax by remember { mutableStateOf(demoMax) }
+                    var calcCustomPct by remember { mutableStateOf(if (demo == "percentages") "87" else "") }
                     var isDonated by remember { mutableStateOf(BillingManager.isDonated(this@MainActivity)) }
                     onDonatedCallback = { isDonated = true }
-                    var units by remember { mutableStateOf(prefs.getString("units", "kg") ?: "kg") }
-                    var rounding by remember { mutableStateOf(prefs.getString("rounding", "default_0_5") ?: "default_0_5") }
+                    var units by remember { mutableStateOf(if (demo != null) "kg" else prefs.getString("units", "kg") ?: "kg") }
+                    var rounding by remember {
+                        mutableStateOf(if (demo != null) "default_2_5" else prefs.getString("rounding", "default_0_5") ?: "default_0_5")
+                    }
                     val onUnitsChanged: (String) -> Unit = { selected ->
                         units = selected
                         prefs.edit().putString("units", selected).apply()
@@ -96,6 +115,7 @@ class MainActivity : ComponentActivity() {
                             units = units,
                             rounding = rounding,
                             initialE1rm = calcMax,
+                            demoPlan = demo == "planner",
                             onNavigateBack = { currentScreen = "main" }
                         )
                         "settings" -> SettingsScreen(
@@ -117,6 +137,7 @@ class MainActivity : ComponentActivity() {
                             selectedRpe = calcRpe,
                             calculatedMax = calcMax,
                             customPercentage = calcCustomPct,
+                            demoScrollToEnd = demo == "percentages",
                             onWeightChanged = { calcWeight = it },
                             onRepsChanged = { calcReps = it },
                             onRpeChanged = { calcRpe = it },
@@ -162,6 +183,7 @@ fun OneRepMaxScreen(
     selectedRpe: Double = 10.0,
     calculatedMax: Double? = null,
     customPercentage: String = "",
+    demoScrollToEnd: Boolean = false,
     onWeightChanged: (String) -> Unit = {},
     onRepsChanged: (String) -> Unit = {},
     onRpeChanged: (Double) -> Unit = {},
@@ -176,6 +198,10 @@ fun OneRepMaxScreen(
 
     val rpeValues = OneRepMaxCalculator.getSupportedRpeValues()
     val focusManager = LocalFocusManager.current
+    val scrollState = rememberScrollState()
+    if (demoScrollToEnd) {
+        LaunchedEffect(scrollState.maxValue) { scrollState.scrollTo(scrollState.maxValue) }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
 
@@ -188,7 +214,7 @@ fun OneRepMaxScreen(
                 .statusBarsPadding()
                 .imePadding()
                 .padding(24.dp)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(scrollState),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(32.dp))

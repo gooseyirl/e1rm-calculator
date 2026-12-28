@@ -11,7 +11,7 @@ struct E1RMCalculatorApp: App {
             ContentView()
                 .environmentObject(settings)
                 .environmentObject(storeManager)
-                .preferredColorScheme(colorScheme(for: themePreference))
+                .preferredColorScheme(Demo.scene == nil ? colorScheme(for: themePreference) : (Demo.scene == "dark" ? .dark : .light))
         }
     }
 

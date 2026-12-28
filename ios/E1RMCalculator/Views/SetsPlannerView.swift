@@ -37,8 +37,19 @@ struct SetsPlannerView: View {
 
     private let rpeValues = OneRepMaxCalculator.getSupportedRpeValues()
 
-    init(initialE1rm: Double? = nil) {
+    private let demoPlan: Bool
+
+    init(initialE1rm: Double? = nil, demoPlan: Bool = false) {
         self.initialE1rm = initialE1rm
+        self.demoPlan = demoPlan
+        if demoPlan {
+            // Debug-only demo plan for the store screenshots: a top set, then back-off sets.
+            _sets = State(initialValue: [
+                SetConfig(id: 0, numSets: "1", reps: "3", type: "RPE", rpe: 8.0),
+                SetConfig(id: 1, numSets: "3", reps: "5", type: "%last", percentDelta: "10"),
+            ])
+            _nextId = State(initialValue: 2)
+        }
         if let e1rm = initialE1rm {
             let formatted = e1rm.truncatingRemainder(dividingBy: 1) == 0
                 ? String(format: "%.0f", e1rm)
@@ -69,7 +80,10 @@ struct SetsPlannerView: View {
         }
         .navigationTitle("Sets Planner")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { localRounding = settings.rounding }
+        .onAppear {
+            localRounding = settings.rounding
+            if demoPlan && plannedSets == nil { doGenerate() }
+        }
         .onTapGesture {
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         }

@@ -52,6 +52,7 @@ fun SetsPlannerScreen(
     units: String = "kg",
     rounding: String = "default_0_5",
     initialE1rm: Double? = null,
+    demoPlan: Boolean = false,
     onNavigateBack: () -> Unit
 ) {
     var e1rmInput by remember {
@@ -59,8 +60,16 @@ fun SetsPlannerScreen(
             if (initialE1rm != null) formatWeight(initialE1rm, rounding) else ""
         )
     }
-    var sets by remember { mutableStateOf(listOf(SetConfig(id = 0))) }
-    var nextId by remember { mutableStateOf(1) }
+    var sets by remember {
+        mutableStateOf(
+            if (demoPlan) listOf(
+                // Debug-only demo plan for the store screenshots: a top set, then back-off sets.
+                SetConfig(id = 0, numSets = "1", reps = "3", type = "RPE", rpe = 8.0),
+                SetConfig(id = 1, numSets = "3", reps = "5", type = "%last", percentDelta = "10"),
+            ) else listOf(SetConfig(id = 0))
+        )
+    }
+    var nextId by remember { mutableStateOf(if (demoPlan) 2 else 1) }
     var scrollToSetId by remember { mutableStateOf<Int?>(null) }
     var openRpeMenuId by remember { mutableStateOf(-1) }
     var plannedSets by remember { mutableStateOf<List<PlannedSet>?>(null) }
@@ -135,6 +144,10 @@ fun SetsPlannerScreen(
 
         plannedSets = result
         copied = false
+    }
+
+    if (demoPlan) {
+        LaunchedEffect(Unit) { doGenerate() }
     }
 
     BackHandler { onNavigateBack() }
