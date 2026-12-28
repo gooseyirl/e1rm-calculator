@@ -22,7 +22,18 @@
 		E1RM0047 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1RM0046 /* StoreManager.swift */; };
 		E1RM0049 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1RM0048 /* SettingsView.swift */; };
 		E1RM0051 /* SetsPlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1RM0050 /* SetsPlannerView.swift */; };
+		36D8A6E6D1F39FBFB7C467F7 /* ReviewDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2504FB44B5C05D45695083C9 /* ReviewDemoUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D394D77E9DBB3B0C2D7F8103 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1RM0013 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1RM000F;
+			remoteInfo = E1RMCalculator;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		E1RM0002 /* E1RMCalculatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E1RMCalculatorApp.swift; sourceTree = "<group>"; };
@@ -41,10 +52,19 @@
 		E1RM0046 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		E1RM0048 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E1RM0050 /* SetsPlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetsPlannerView.swift; sourceTree = "<group>"; };
+		2EAFDCA37D9652EFFEC89903 /* E1RMCalculatorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = E1RMCalculatorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2504FB44B5C05D45695083C9 /* ReviewDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewDemoUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E1RM000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63DED960A6AC30BA7B03B435 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -57,6 +77,7 @@
 		E1RM000B = {
 			isa = PBXGroup;
 			children = (
+				3AD98A3AC6057C75C2CFDF5E /* E1RMCalculatorUITests */,
 				E1RM000C /* E1RMCalculator */,
 				E1RM000D /* Products */,
 			);
@@ -78,6 +99,7 @@
 		E1RM000D /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				2EAFDCA37D9652EFFEC89903 /* E1RMCalculatorUITests.xctest */,
 				E1RM0009 /* E1RMCalculator.app */,
 			);
 			name = Products;
@@ -124,6 +146,14 @@
 			path = Store;
 			sourceTree = "<group>";
 		};
+		3AD98A3AC6057C75C2CFDF5E /* E1RMCalculatorUITests */ = {
+			isa = PBXGroup;
+			children = (
+				2504FB44B5C05D45695083C9 /* ReviewDemoUITests.swift */,
+			);
+			path = E1RMCalculatorUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -143,6 +173,24 @@
 			productName = E1RMCalculator;
 			productReference = E1RM0009 /* E1RMCalculator.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D0EB3B1D437A4E1D56A15715 /* E1RMCalculatorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 85163EF4137BD996E2116C7E /* Build configuration list for PBXNativeTarget "E1RMCalculatorUITests" */;
+			buildPhases = (
+				3A5F1D77366E0B47DAC29791 /* Sources */,
+				63DED960A6AC30BA7B03B435 /* Frameworks */,
+				49476AEF723A5FA0D7F06F34 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				367FB5A1FB50187DB8603C69 /* PBXTargetDependency */,
+			);
+			name = E1RMCalculatorUITests;
+			productName = E1RMCalculatorUITests;
+			productReference = 2EAFDCA37D9652EFFEC89903 /* E1RMCalculatorUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -168,6 +216,7 @@
 			projectRoot = "";
 			targets = (
 				E1RM000F /* E1RMCalculator */,
+				D0EB3B1D437A4E1D56A15715 /* E1RMCalculatorUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -178,6 +227,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				E1RM0007 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49476AEF723A5FA0D7F06F34 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -205,7 +261,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3A5F1D77366E0B47DAC29791 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36D8A6E6D1F39FBFB7C467F7 /* ReviewDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		367FB5A1FB50187DB8603C69 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1RM000F /* E1RMCalculator */;
+			targetProxy = D394D77E9DBB3B0C2D7F8103 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		E1RM0015 /* Debug */ = {
@@ -400,6 +472,38 @@
 			};
 			name = Release;
 		};
+		C2F769CB618C69170B3BDFD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RG72PZGLF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.e1rm.calculator.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = E1RMCalculator;
+			};
+			name = Debug;
+		};
+		B2367C9E07B7EDFB3A3099D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RG72PZGLF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.e1rm.calculator.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = E1RMCalculator;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -417,6 +521,15 @@
 			buildConfigurations = (
 				E1RM0015 /* Debug */,
 				E1RM0016 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		85163EF4137BD996E2116C7E /* Build configuration list for PBXNativeTarget "E1RMCalculatorUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2F769CB618C69170B3BDFD2 /* Debug */,
+				B2367C9E07B7EDFB3A3099D5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
