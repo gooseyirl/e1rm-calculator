@@ -1,5 +1,19 @@
 import SwiftUI
 
+/// Debug builds only: launch with `-MODemo <scene>` to open straight on a
+/// screen with fixed example numbers, for the App Store screenshot workflows
+/// (scenes in .github/app.env): calculator, percentages, planner, settings,
+/// dark. Release builds always see nil.
+enum Demo {
+    static let scene: String? = {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-MODemo"), i + 1 < args.count { return args[i + 1] }
+        #endif
+        return nil
+    }()
+}
+
 struct ContentView: View {
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var storeManager: StoreManager
@@ -19,6 +33,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
+                ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 24) {
                         // MARK: - Header Section
@@ -54,6 +69,7 @@ struct ContentView: View {
                         if let max = calculatedMax {
                             ResultCardView(oneRepMax: max)
                             TrainingPercentagesView(oneRepMax: max)
+                                .id("percentages")
                         }
 
                         // MARK: - Info Section
@@ -62,6 +78,8 @@ struct ContentView: View {
                         Spacer()
                     }
                     .padding(24)
+                }
+                .onAppear { applyDemo(proxy) }
                 }
 
                 // MARK: - Quote Footer (shown after donation)
@@ -86,7 +104,7 @@ struct ContentView: View {
                 case .settings:
                     SettingsView()
                 case .setsPlanner:
-                    SetsPlannerView(initialE1rm: calculatedMax)
+                    SetsPlannerView(initialE1rm: calculatedMax, demoPlan: Demo.scene == "planner")
                 }
             }
             .toolbar {
@@ -123,6 +141,22 @@ struct ContentView: View {
             } message: {
                 Text(storeManager.purchaseError ?? "")
             }
+        }
+    }
+
+    /// Sets up the Demo scene (debug builds only; Demo.scene is nil otherwise).
+    private func applyDemo(_ proxy: ScrollViewProxy) {
+        guard let scene = Demo.scene, scene != "empty", calculatedMax == nil else { return }
+        weight = "140"
+        reps = "5"
+        selectedRPE = 8.0
+        calculatedMax = OneRepMaxCalculator.calculateOneRepMax(weight: 140, reps: 5, rpe: 8.0)
+        switch scene {
+        case "planner": path = [.setsPlanner]
+        case "settings": path = [.settings]
+        case "percentages":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo("percentages", anchor: .top) }
+        default: break
         }
     }
 
