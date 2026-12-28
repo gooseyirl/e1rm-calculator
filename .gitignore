@@ -24,6 +24,9 @@ ios/*.xcuserstate
 ios/xcuserdata/
 ios/E1RMCalculator.xcodeproj/xcuserdata/
 ios/E1RMCalculator.xcodeproj/project.xcworkspace/xcuserdata/
+# App Review demo video (record_ios_review_demo.sh); CI keeps it as an artifact
+ios/review-demo.mp4
+ios/build/
 
 # General
 *.log

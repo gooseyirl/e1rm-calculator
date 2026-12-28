@@ -1,0 +1,11 @@
+Max Out is a one rep max (1RM) calculator for strength athletes and coaches (rated 4+). Enter a weight, reps and RPE to get an estimated 1RM, training percentages, and planned sets.
+
+Setup and access: no account, login or setup is needed. Open the app, enter a weight and reps, and tap Calculate 1RM. The Sets Planner and Settings are in the menu at the top right. A demo video is attached.
+
+External services and data: none, apart from Apple's StoreKit for the optional purchase below. All calculations are 100% offline and on-device; there are no analytics, no ads, and no data is collected.
+
+Regional differences: none. The app is identical in all regions.
+
+Regulated industry or protected third-party content: none. The app gives training numbers only, not medical advice, and uses no third-party content.
+
+In-App Purchases: one optional, one-time "Support Developer" purchase (support_developer). It unlocks nothing needed to use the app; supporters see a daily motivational quote at the bottom of the screen. Every feature works without it.
